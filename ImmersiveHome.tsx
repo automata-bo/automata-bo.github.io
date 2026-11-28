@@ -749,7 +749,7 @@ export default function ImmersiveHome() {
                 {/* Tarjeta de producto destacada interactiva */}
                 <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#241c18] group">
                   <img
-                    src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=800&q=80"
+                    src="/cafe/flat-white.jpg"
                     alt="Flat White Especialidad"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -875,7 +875,7 @@ export default function ImmersiveHome() {
               <div className="storytelling-preview-card">
                 <div className="storytelling-preview-media">
                   <img
-                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+                    src="/demo/landscape.jpg"
                     alt="Memorias de la Tierra"
                     className="storytelling-preview-img"
                   />

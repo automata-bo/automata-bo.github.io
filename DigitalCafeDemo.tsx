@@ -79,7 +79,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 140,
     tags: ["Bestseller", "Doble Shot"],
     tagsEn: ["Bestseller", "Double Shot"],
-    image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/flat-white.jpg",
     customizationGroups: [
       {
         id: "size",
@@ -127,7 +127,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 5,
     tags: ["Origen Único", "Filtro"],
     tagsEn: ["Single Origin", "Filter"],
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/batch-brew.jpg",
     customizationGroups: [
       {
         id: "size",
@@ -152,7 +152,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 60,
     tags: ["Refrescante", "Firma"],
     tagsEn: ["Refreshing", "Signature"],
-    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/cold-brew.jpg",
     customizationGroups: [
       {
         id: "sweetener",
@@ -177,7 +177,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 220,
     tags: ["Favorito", "Dulce"],
     tagsEn: ["Favorite", "Sweet"],
-    image: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/iced-latte.jpg",
     customizationGroups: [
       {
         id: "milk",
@@ -203,7 +203,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 120,
     tags: ["Superfood", "Uji Kioto"],
     tagsEn: ["Superfood", "Uji Kyoto"],
-    image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/matcha.jpg",
     customizationGroups: [
       {
         id: "sweetness",
@@ -229,7 +229,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 340,
     tags: ["Recién horneado", "Artesanal"],
     tagsEn: ["Freshly Baked", "Artisan"],
-    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/croissant.jpg",
     customizationGroups: [
       {
         id: "prep",
@@ -254,7 +254,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 420,
     tags: ["Brunch Estrella", "Saludable"],
     tagsEn: ["Brunch Star", "Healthy"],
-    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    image: "/cafe/avocado-toast.jpg",
     customizationGroups: [
       {
         id: "bread",
@@ -291,7 +291,7 @@ const CAFE_ITEMS: CafeItem[] = [
     calories: 380,
     tags: ["Postre Icónico"],
     tagsEn: ["Iconic Dessert"],
-    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+    image: "/cafe/cheesecake.jpg"
   }
 ];
 
@@ -504,9 +504,12 @@ export default function DigitalCafeDemo({ onClose }: { onClose?: () => void }) {
           <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1c1613] via-[#241c18] to-[#1a1411] border border-white/10 p-6 sm:p-10 mb-8 shadow-2xl">
             <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-25 pointer-events-none hidden md:block">
               <img
-                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80"
+                src="/cafe/cafe-hero.jpg"
                 alt="Cafetería"
                 className="w-full h-full object-cover mix-blend-luminosity"
+                loading="lazy"
+                decoding="async"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#1c1613] via-[#1c1613]/80 to-transparent" />
             </div>
@@ -614,6 +617,18 @@ export default function DigitalCafeDemo({ onClose }: { onClose?: () => void }) {
                     alt={isEs ? item.name : item.nameEn}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      const img = e.currentTarget as HTMLImageElement;
+                      img.style.display = 'none';
+                      const placeholder = img.parentElement;
+                      if (placeholder && !placeholder.querySelector('.img-placeholder')) {
+                        const ph = document.createElement('div');
+                        ph.className = 'img-placeholder w-full h-full flex items-center justify-center text-4xl bg-[#2a1f18]';
+                        ph.textContent = '☕';
+                        placeholder.appendChild(ph);
+                      }
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#181310] via-transparent to-transparent opacity-80" />
 
@@ -982,6 +997,13 @@ export default function DigitalCafeDemo({ onClose }: { onClose?: () => void }) {
                 src={selectedProduct.image}
                 alt={isEs ? selectedProduct.name : selectedProduct.nameEn}
                 className="w-full h-full object-cover"
+                loading="eager"
+                decoding="async"
+                onError={(e) => {
+                  const img = e.currentTarget as HTMLImageElement;
+                  img.style.display = 'none';
+                  if (img.parentElement) img.parentElement.style.background = '#2a1f18';
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#181310] via-transparent to-black/40" />
               <button
@@ -1143,6 +1165,15 @@ export default function DigitalCafeDemo({ onClose }: { onClose?: () => void }) {
                         src={ci.item.image}
                         alt={isEs ? ci.item.name : ci.item.nameEn}
                         className="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#241c18]"
+                        loading="lazy"
+                        onError={(e) => {
+                          const img = e.currentTarget as HTMLImageElement;
+                          img.style.display = 'none';
+                          if (img.parentElement) {
+                            img.parentElement.style.background = '#2a1f18';
+                            img.parentElement.textContent = '☕';
+                          }
+                        }}
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex justify-between items-start">

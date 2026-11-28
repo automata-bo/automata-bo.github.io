@@ -239,10 +239,11 @@ export default function ExpandingServiceModal({ activeService, origin, onClose }
         setAnimatingIn(true);
       }, 40);
 
-      // Velocidad reducida y fluida: la forma se expande majestuosamente durante ~1.2s antes de armar el contenido
+      // En móviles lentos / WebViews: reducido a 700ms para que el contenido
+      // aparezca incluso si la animación de clip-path es lenta o no funciona
       const contentTimer = setTimeout(() => {
         setContentReady(true);
-      }, 920);
+      }, 700);
 
       document.body.style.overflow = "hidden";
       return () => {
@@ -278,32 +279,12 @@ export default function ExpandingServiceModal({ activeService, origin, onClose }
   // Morph WhatsApp: DIAMANTE / ROMBO
   // Projects / Contact: CÍRCULO SUAVE
   const getClipPath = () => {
-    if (activeService === "digital") {
-      return animatingIn
-        ? `circle(160% at ${clickX} ${clickY})`
-        : `circle(0% at ${clickX} ${clickY})`;
-    }
-    if (activeService === "experiences") {
-      return animatingIn
-        ? `polygon(-25% -25%, 125% -25%, 125% 125%, -25% 125%)`
-        : `polygon(${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY})`;
-    }
-    if (activeService === "studio") {
-      return animatingIn
-        ? `polygon(50% -120%, -120% 220%, 220% 220%)`
-        : `polygon(${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY})`;
-    }
-    if (activeService === "morph-assistant") {
-      return animatingIn
-        ? `polygon(50% -60%, 160% 0%, 160% 100%, 50% 160%, -60% 100%, -60% 0%)`
-        : `polygon(${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY})`;
-    }
-    if (activeService === "morph-whatsapp") {
-      return animatingIn
-        ? `polygon(-60% 50%, 50% -60%, 160% 50%, 50% 160%)`
-        : `polygon(${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY}, ${clickX} ${clickY})`;
-    }
-    return animatingIn ? `circle(160% at ${clickX} ${clickY})` : `circle(0% at ${clickX} ${clickY})`;
+    // Usamos circle() en lugar de polígonos complejos para máxima compatibilidad
+    // con WebViews de Android (Google App, Samsung Browser, etc.)
+    // Los polígonos irregulares (triángulo, hexágono) fallan en algunos WebViews
+    return animatingIn
+      ? `circle(160% at ${clickX} ${clickY})`
+      : `circle(0% at ${clickX} ${clickY})`;
   };
 
   const isDemo =

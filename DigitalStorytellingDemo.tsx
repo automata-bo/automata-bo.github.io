@@ -123,7 +123,7 @@ export const voicesData: HistoricalVoice[] = [
     quoteEn: "The stone is never in a hurry; it knows the water always returns to the same course.",
     bio: "Llegó al valle con dieciocho años y una mula cargada de herramientas de hierro. Tardó siete inviernos en desviar el canal que impulsó el primer molino comunal.",
     bioEn: "He arrived in the valley at age eighteen with a mule packed with iron tools. It took seven winters to carve the canal that powered the first communal mill.",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+    image: "/demo/portrait-1.jpg"
   },
   {
     id: "eulalia",
@@ -135,7 +135,7 @@ export const voicesData: HistoricalVoice[] = [
     quoteEn: "Saving a seed means saving the hunger of grandchildren yet unborn.",
     bio: "Conservó más de cuarenta variedades de maíz andino en vasijas de barro selladas con cera de abeja, salvando las cosechas tras las grandes sequías de 1952.",
     bioEn: "She preserved over forty varieties of Andean maize in clay vessels sealed with beeswax, rescuing harvests after the severe droughts of 1952.",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+    image: "/demo/portrait-2.jpg"
   },
   {
     id: "severino",
@@ -147,7 +147,7 @@ export const voicesData: HistoricalVoice[] = [
     quoteEn: "The festival chime is swift; the storm chime warns before thunder touches the mountain peak.",
     bio: "Subió los 78 peldaños del campanario cada mañana durante 54 años ininterrumpidos. Reconocía los cambios de viento antes que los barómetros.",
     bioEn: "He climbed the 78 bell tower steps every single morning for 54 unbroken years. He read shifts in mountain wind before any barometer.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+    image: "/demo/portrait-3.jpg"
   },
   {
     id: "clara",
@@ -159,7 +159,7 @@ export const voicesData: HistoricalVoice[] = [
     quoteEn: "Whoever does not write what they witnessed lets the wind decide what the village remembers.",
     bio: "Fundó la biblioteca comunitaria en un salón de adobe y transcribió más de doscientos cantos y relatos orales que hoy forman el patrimonio vivo del valle.",
     bioEn: "She founded the community library in an adobe hall and transcribed more than two hundred oral songs and tales that form the valley's living heritage.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+    image: "/demo/portrait-4.jpg"
   }
 ];
 
@@ -189,7 +189,7 @@ export const landmarksData: MapLandmark[] = [
     summaryEn: "The hydraulic heart that nourished three generations of the valley.",
     story: "Construido con sillares de granito tallados a mano junto a la cascada de Los Sauces. Su rueda de madera de quebracho giró día y noche moliendo trigo y cebada hasta 1978.",
     storyEn: "Built with hand-chiseled granite blocks beside the Los Sauces waterfall. Its quebracho timber wheel turned day and night milling wheat and barley until 1978.",
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=900&q=80"
+    image: "/demo/forest.jpg"
   },
   {
     id: "puente",
@@ -202,7 +202,7 @@ export const landmarksData: MapLandmark[] = [
     summaryEn: "The only safe passage across the river gorge during January floods.",
     story: "Levantado con argamasa de cal y calicanto por artesanos locales. Resistió cinco riadas centenarias y permitió conectar las escuelas de altura con los huertos del fondo del valle.",
     storyEn: "Erected with lime mortar and rubble masonry by local craftsmen. It withstood five centennial floods and connected high-altitude schools with bottom valley orchards.",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+    image: "/demo/landscape.jpg"
   },
   {
     id: "escuela",
@@ -215,7 +215,7 @@ export const landmarksData: MapLandmark[] = [
     summaryEn: "Where more than a thousand children learned their first letters facing the mountains.",
     story: "Construida por los propios padres de familia con adobes secados al sol. En su patio todavía crece el nogal plantado el día de su inauguración.",
     storyEn: "Built by the parents themselves with sun-dried adobe bricks. In its courtyard still thrives the walnut tree planted on inauguration day.",
-    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80"
+    image: "/demo/books.jpg"
   },
   {
     id: "mirador",
@@ -228,7 +228,7 @@ export const landmarksData: MapLandmark[] = [
     summaryEn: "Sacred peak where ancestors watched the winter solstice.",
     story: "A 3.400 metros de altitud, domina todo el valle. En noches despejadas se observan las constelaciones que marcaban el calendario de siembra y esquila.",
     storyEn: "At 3,400 meters altitude, it commands the entire valley. On clear nights the constellations that marked planting and shearing calendars emerge in full clarity.",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+    image: "/demo/mountains.jpg"
   }
 ];
 
@@ -376,7 +376,7 @@ export default function DigitalStorytellingDemo({ onClose }: { onClose?: () => v
             {/* Background Panoramic Landscape with Subtle Pan Animation */}
             <div className="absolute inset-0 z-0">
               <img
-                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=85"
+                src="/demo/landscape.jpg"
                 alt="Cordillera andina y valle de niebla"
                 className="w-full h-full object-cover brightness-[0.45] contrast-[1.1] scale-105 transition-transform duration-10000 ease-out"
               />
@@ -469,7 +469,7 @@ export default function DigitalStorytellingDemo({ onClose }: { onClose?: () => v
               {/* Visual Archival Asset with Lightbox Trigger */}
               <div className="relative group rounded-3xl overflow-hidden border border-white/15 bg-white/5 shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+                  src="/demo/mountains.jpg"
                   alt="Valle original en la cordillera"
                   className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -481,7 +481,7 @@ export default function DigitalStorytellingDemo({ onClose }: { onClose?: () => v
                   </div>
                   <button
                     onClick={() => setLightboxImage({
-                      src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85",
+                      src: "/demo/mountains.jpg",
                       caption: lang === "es" ? "Los primeros senderos del valle alto, archivo comunal 1904." : "The early high valley pathways, communal archive 1904."
                     })}
                     className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-[#ff5c1a] transition-colors"
@@ -636,7 +636,7 @@ export default function DigitalStorytellingDemo({ onClose }: { onClose?: () => v
               >
                 {/* Contemporary Image (2026) - Base layer */}
                 <img
-                  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85"
+                  src="/demo/landscape.jpg"
                   alt="Valle contemporáneo 2026"
                   className="absolute inset-0 w-full h-full object-cover filter contrast-[1.05]"
                 />
@@ -650,7 +650,7 @@ export default function DigitalStorytellingDemo({ onClose }: { onClose?: () => v
                   style={{ width: `${sliderPos}%` }}
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1600&q=85"
+                    src="/demo/forest.jpg"
                     alt="Valle histórico 1945"
                     className="absolute inset-0 w-full h-full object-cover filter grayscale contrast-[1.3] brightness-90"
                     style={{ width: sliderRef.current?.offsetWidth || "100%", maxWidth: "none" }}
@@ -726,7 +726,7 @@ export default function DigitalStorytellingDemo({ onClose }: { onClose?: () => v
 
                 {/* Satellite textured background */}
                 <img
-                  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=70"
+                  src="/demo/landscape.jpg"
                   alt="Relieve del valle"
                   className="absolute inset-0 w-full h-full object-cover filter brightness-[0.25] contrast-[1.2]"
                 />

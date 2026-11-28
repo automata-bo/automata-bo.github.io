@@ -63,7 +63,7 @@ export default function WeddingInvitationDemo({ onClose }: { onClose?: () => voi
       <article className="mx-auto max-w-[820px] overflow-hidden rounded-[32px] border border-[#e9c99f]/30 bg-[#0d121c] shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
 
         {/* ─── PORTADA HERO: Video cinematográfico a pantalla completa con texto superpuesto ─── */}
-        <section className="relative overflow-hidden" style={{ minHeight: "90svh" }}>
+        <section className="relative overflow-hidden" style={{ minHeight: "min(90svh, 90vh)", height: "min(90svh, 90vh)" }}>
           {/* Video de fondo full-cover */}
           <video
             src="/DEMO_fast.mp4"
@@ -77,11 +77,11 @@ export default function WeddingInvitationDemo({ onClose }: { onClose?: () => voi
           />
 
           {/* Capas de oscurecimiento elegantes para leer el texto */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0e] via-[#070a0e]/40 to-[#070a0e]/20" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#070a0e]/60 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0e] via-[#070a0e]/60 to-[#070a0e]/30" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#070a0e]/80 to-transparent" />
 
           {/* Contenido superpuesto sobre el video */}
-          <div className="relative z-10 flex flex-col items-center justify-end text-center px-6 sm:px-14 pb-16 pt-24" style={{ minHeight: "90svh" }}>
+          <div className="relative z-10 flex flex-col items-center justify-end text-center px-6 sm:px-14 pb-16 pt-24" style={{ minHeight: "min(90svh, 90vh)" }}>
             {/* Emblema dorado */}
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#e9c99f]/60 bg-[#e9c99f]/10 text-[#f1c995] shadow-lg shadow-[#e9c99f]/20 mb-6">
               <Heart size={20} />
@@ -149,7 +149,7 @@ export default function WeddingInvitationDemo({ onClose }: { onClose?: () => voi
         </section>
 
         {/* ─── Brindis: video ancho, impactante ─── */}
-        <section className="relative overflow-hidden" style={{ minHeight: "60svh" }}>
+        <section className="relative overflow-hidden" style={{ minHeight: "min(60svh, 60vh)", height: "min(60svh, 60vh)" }}>
           <video
             src="/DEMOb_fast.mp4"
             autoPlay
@@ -159,9 +159,10 @@ export default function WeddingInvitationDemo({ onClose }: { onClose?: () => voi
             preload="auto"
             className="absolute inset-0 w-full h-full object-cover block"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0e] via-[#070a0e]/30 to-transparent" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070a0e]/40 to-transparent" />
-          <div className="relative z-10 flex flex-col items-center justify-end text-center px-6 pb-14 pt-24" style={{ minHeight: "60svh" }}>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0e] via-[#070a0e]/50 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070a0e]/60 to-transparent" />
+          <div className="relative z-10 flex flex-col items-center justify-end text-center px-6 pb-14 pt-24" style={{ minHeight: "min(60svh, 60vh)" }}>
+
             <div className="mx-auto h-px w-20 bg-gradient-to-r from-transparent via-[#e9c99f] to-transparent mb-6" />
             <p className="font-serif italic text-2xl sm:text-3xl text-white drop-shadow-lg">
               Brindis por el nuevo comienzo
