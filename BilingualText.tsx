@@ -224,7 +224,13 @@ export default function BilingualText({ en, es, intervalMs, className = "" }: Pr
       lang={spanish ? "es" : "en"}
       aria-label={spanish ? es : en}
     >
-      {/* English layer */}
+      {/* Ghost span: invisible pero reserva el espacio del texto activo.
+          Las capas absolutas flotan encima sin colapsar el contenedor. */}
+      <span className="bilingual-motion__ghost" aria-hidden="true">
+        {spanish ? es : en}
+      </span>
+
+      {/* English layer — siempre absolute, solo opacity/filter transicionan */}
       <span
         className={`bilingual-motion__layer bilingual-motion__english ${spanish ? "is-hidden" : "is-visible"}`}
         aria-hidden="true"
@@ -232,7 +238,7 @@ export default function BilingualText({ en, es, intervalMs, className = "" }: Pr
       >
         {en}
       </span>
-      {/* Spanish layer */}
+      {/* Spanish layer — siempre absolute, solo opacity/filter transicionan */}
       <span
         className={`bilingual-motion__layer bilingual-motion__spanish ${spanish ? "is-visible" : "is-hidden"}`}
         aria-hidden="true"
