@@ -1,115 +1,38 @@
-# Sitemap y recorrido web AUTOMATA 2.0
+# Sitemap actual de AUTOMATA
 
-**Estado:** estructura implementada en la rama de trabajo V2; pendiente de build y validación en GitHub Pages.
+**Estado:** rutas implementadas en `main`; documento *as-built*.  
+**Corte:** 4 de diciembre de 2026.
 
-## 1. Mapa principal
+## 1. Páginas institucionales
 
-```text
-AUTOMATA
-│
-├── Inicio
-│   ├── Presentación institucional
-│   ├── Tres divisiones
-│   ├── Soluciones destacadas
-│   ├── Proyectos y demostraciones
-│   ├── Método de trabajo
-│   └── CTA de contacto
-│
-├── Digital
-│   ├── Sitios web y presencia digital
-│   ├── Sistemas y aplicaciones
-│   ├── Asistentes digitales
-│   ├── Automatización e integraciones
-│   ├── IA aplicada
-│   └── Demos: restaurante, consultorio y peluquería
-│
-├── Experiences
-│   ├── Bodas y celebraciones
-│   ├── Invitaciones digitales
-│   ├── Álbum comunitario y QR
-│   ├── Regalos y narrativas digitales
-│   └── Experiencias interactivas a medida
-│
-├── Studio
-│   ├── Producción audiovisual
-│   ├── Publicidad y campañas
-│   ├── Fotografía y contenido
-│   └── Producción híbrida con IA
-│
-├── Proyectos
-│   ├── Casos reales publicados
-│   ├── Demostraciones
-│   └── Experimentos / conceptos (si se decide mostrarlos)
-│
-└── Contacto
-    ├── Asistente Autómata
-    ├── WhatsApp
-    └── Canales de contacto disponibles
-```
-
-## 2. Rutas sugeridas
-
-| Página | Ruta objetivo | Propósito |
+| Ruta | Página | Componente |
 |---|---|---|
-| Inicio | `/` | Presentar la marca y orientar |
-| Digital | `/digital/` | Explicar soluciones tecnológicas |
-| Experiences | `/experiences/` | Mostrar experiencias personalizadas |
-| Studio | `/studio/` | Presentar producción creativa |
-| Proyectos | `/proyectos/` | Evidencia, demos y trabajos |
-| Contacto | `/contacto/` | Convertir interés en conversación |\n| Demos | `/demos/` | Preservar las demostraciones interactivas de V1 bajo Digital |
+| `/` | Inicio | `ImmersiveHome` |
+| `/digital/` | AUTOMATA Digital | `DigitalExperience` |
+| `/experiences/` | AUTOMATA Experiences | `ExperiencesExperience` |
+| `/studio/` | AUTOMATA Studio | `StudioExperience` |
+| `/proyectos/` | Proyectos y demostraciones | `ProjectsExperience` |
+| `/contacto/` | Contacto | `ContactExperience` |
 
-Las rutas se implementan como entradas HTML independientes de Vite, no como rutas profundas de una SPA. Cada carpeta contiene su propio `index.html` y se incluye explícitamente en `build.rollupOptions.input`; así GitHub Pages sirve un archivo estático real al solicitar cada URL. `base: "/"` mantiene los recursos en la raíz del dominio del sitio. La ruta `/demos/` conserva la experiencia interactiva anterior mientras se reorganiza su contenido bajo Digital.
+## 2. Rutas de demostración
 
-## 3. Recorrido de la página de inicio
+| Ruta | Entrada | Contenido |
+|---|---|---|
+| `/experiences/demo/` | `experience-demo.tsx` | Invitación de muestra con flujo RSVP local |
+| `/studio/lab/` | `studio-demo.tsx` | `DigitalStorytellingDemo`, experiencia narrativa “Memorias de la Tierra” |
 
-1. **Hero:** AUTOMATA como estudio de experiencias digitales y soluciones inteligentes.
-2. **Divisiones:** tres bloques visuales con descripciones y CTA específicos.
-3. **Selección destacada:** mostrar pocos ejemplos de productos o capacidades.
-4. **Proyectos:** distinguir claramente trabajo publicado y demos.
-5. **Método:** explicar cómo se entiende, evalúa, recomienda y ejecuta un proyecto.
-6. **CTA final:** iniciar conversación sin presión ni promesas exageradas.
+Las rutas de demo están marcadas `noindex, nofollow`. No se deben tratar como páginas comerciales indexables ni como servicios productivos.
 
-## 4. Contenido mínimo por división
+## 3. Navegación compartida
 
-### Digital
-- Qué resuelve.
-- Tipos de solución.
-- Ejemplos y demos.
-- Qué se puede contratar y qué requiere evaluación.
-- CTA: conversar sobre una necesidad digital.
+La navegación principal enlaza Digital, Experiences, Studio, Proyectos y Contacto. La marca enlaza al Inicio. El asistente está disponible desde el layout compartido y puede recibir metadatos permitidos de origen, producto y acción.
 
-### Experiences
-- Qué tipo de momentos y experiencias diseña.
-- Caso ilustrativo de boda: QR, fotografías de invitados y álbum comunitario personalizado.
-- Opciones de personalización y consideraciones de privacidad.
-- Estado real de cada producto.
-- CTA: diseñar una experiencia para un evento.
+## 4. Arquitectura técnica de rutas
 
-### Studio
-- Qué piezas y formatos produce.
-- Enfoque creativo y posibilidades de producción híbrida.
-- Muestras publicables cuando existan.
-- CTA: conversar sobre una pieza o campaña.
+Vite compila las entradas HTML multipágina declaradas en `vite.config.ts`. Las páginas principales comparten `v2-entry.tsx` y `v2-main.tsx`; las demos tienen entradas propias.
 
-## 5. Reglas de navegación
+No añadir un router, cambiar paths ni modificar el sistema de publicación como parte de una actualización documental. Cualquier cambio futuro requiere validar navegación directa, recarga, enlaces compartidos, canonical, sitemap y despliegue de Pages.
 
-- El logo siempre regresa a Inicio.
-- La navegación principal no debe tener más de seis destinos.
-- Cada página de división incluye enlaces a las otras dos, sin competir con su contenido.
-- El asistente debe poder abrirse desde cualquier página.
-- Las demos se etiquetan como simulaciones y no se mezclan con casos reales.
-- El CTA de cada división debe iniciar una conversación contextual, no un formulario extenso.
-- En móvil, el menú debe ser accesible y cerrarse al elegir una ruta.
+## 5. Diferencia entre mapa propuesto y mapa actual
 
-## 6. SEO por página
-
-Cada página debe tener:
-- Título único y descriptivo.
-- Meta description propia.
-- URL canónica coherente.
-- Open Graph title, description e imagen.
-- Encabezado H1 único y jerarquía H2/H3 ordenada.
-- Enlaces internos descriptivos.
-- Datos estructurados únicamente cuando correspondan a información real y verificable.
-
-No inventar testimonios, clientes, premios, direcciones, horarios ni métricas para completar metadatos o páginas.
+Este documento reemplaza la propuesta inicial de rutas. Para conocer la estructura actual, prevalecen las rutas declaradas en `vite.config.ts` y los archivos HTML versionados en `main`.
