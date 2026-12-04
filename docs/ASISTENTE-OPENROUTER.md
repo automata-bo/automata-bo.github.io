@@ -1,95 +1,74 @@
-# Asistente comercial de Automata con OpenRouter y Nemotron
+# Asistente comercial de AUTOMATA
 
-## Arquitectura
+**Estado:** implementación en `main`; configuración revisada el 4 de diciembre de 2026.  
+**Frontend:** `ChatWidget.tsx`.  
+**Backend:** Cloudflare Worker `automata-chat`, `worker/src/index.ts`.
 
-- **Frontend:** React + Vite en GitHub Pages.
-- **Backend:** Cloudflare Worker en `worker/`.
-- **Proveedor:** OpenRouter mediante API compatible con OpenAI.
-- **Modelo inicial:** `nvidia/nemotron-3.5-super-vl:free`.
-- **Secreto:** `OPENROUTER_API_KEY` únicamente en Cloudflare Worker Secrets.
-- **Modelo configurable:** `OPENROUTER_MODEL` en `worker/wrangler.jsonc`.
-- **Transferencia:** el navegador prepara un resumen editable y abre WhatsApp solo después de autorización explícita. El modelo no controla esa acción.
+## 1. Función
 
-## Configuración del secreto
+Autómata es un asesor comercial. Su trabajo es comprender el contexto y la necesidad, orientar con información aprobada y ayudar a definir un siguiente paso. No debe forzar una venta ni asumir que la página o ficha de origen representa la necesidad real.
 
-En Cloudflare, abre el Worker `automata-chat` y entra a **Settings → Variables and Secrets**.
+El Worker incorpora el catálogo de `worker/src/product-catalog.ts` en el contexto del modelo. Los estados, capacidades, requisitos, demostraciones y límites de las fichas son la fuente de verdad del asistente.
 
-Crea o actualiza:
+## 2. Proveedores y configuración
 
-- Nombre: `OPENROUTER_API_KEY`
-- Tipo: **Secret**
-- Valor: la API Key creada en OpenRouter.
+El Worker contempla adaptadores para:
+- Ollama Cloud.
+- Gemini.
+- Groq.
+- OpenRouter.
 
-No guardes esta clave en Git, GitHub Actions, el frontend ni conversaciones. La variable pública `OPENROUTER_MODEL` ya está definida en `worker/wrangler.jsonc`.
+Los adaptadores se incorporan solo cuando el secreto correspondiente está configurado. El Worker intenta los proveedores configurados en el orden definido en `worker/src/index.ts` y utiliza la primera respuesta válida.
 
-## Modelo y petición
+Configuración actual versionada:
+- `OPENROUTER_MODEL=nvidia/nemotron-3.5-super-vl:free`.
+- Endpoint OpenRouter: `https://openrouter.ai/api/v1/chat/completions`.
+- Temperatura OpenRouter: `0.3`.
+- Máximo OpenRouter: `700` tokens.
+- Timeout por intento de proveedor: `12` segundos.
 
-El Worker llama a:
+La existencia de una variable en el archivo no demuestra que el secreto esté configurado ni que el proveedor responda. El modelo efectivo depende de los secretos y variables del entorno desplegado.
 
-```text
-POST https://openrouter.ai/api/v1/chat/completions
-```
+## 3. Secretos
 
-Envía la instrucción de sistema aprobada y convierte los roles internos `user/model` a `user/assistant`. La respuesta se obtiene de `choices[0].message.content`.
+Las credenciales de proveedores deben permanecer exclusivamente en Cloudflare Worker Secrets:
+- `OPENROUTER_API_KEY`
+- `GEMINI_API_KEY`
+- `GROQ_API_KEY`
+- `OLLAMA_API_KEY`
 
-Parámetros actuales:
+Los nombres de modelo pueden configurarse mediante las variables correspondientes. Nunca copiar secretos al frontend, al repositorio, a capturas o a conversaciones.
 
-- Modelo: `nvidia/nemotron-3.5-super-vl:free`.
-- Temperatura: `0.3`.
-- Máximo de salida: 700 tokens.
-- Razonamiento: desactivado para reservar el presupuesto de salida para la respuesta visible.
-- Timeout: 55 segundos.
+## 4. Flujo de conversación
 
-## Conectar GitHub Pages
+1. El frontend envía el historial y metadatos permitidos.
+2. El Worker valida el cuerpo, el historial, el origen y los identificadores.
+3. Se resuelve el producto mediante el catálogo tipado.
+4. El modelo recibe las instrucciones, el catálogo y el contexto permitido.
+5. El asistente comprende primero el contexto y la necesidad; después orienta.
+6. No inventa precios, plazos, integraciones, disponibilidad, clientes ni resultados.
 
-En el repositorio `automata-bo/automata-bo.github.io`, abre:
+El historial se mantiene en el estado de la sesión del navegador. No documentar el chat como una conversación persistida en D1.
 
-**Settings → Secrets and variables → Actions → Variables → New repository variable**
+## 5. Transferencia a atención humana
 
-Crea o conserva:
+El visitante puede solicitar un resumen, editarlo y añadir datos de contacto opcionales. Antes de abrir WhatsApp debe marcar la autorización específica para compartir el resumen y los datos incluidos.
 
-- Nombre: `VITE_AUTOMATA_API_URL`
-- Valor: URL raíz del Worker, sin barra final. Ejemplo: `https://automata-chat.<tu-subdominio>.workers.dev`
+La aplicación prepara un enlace/mensaje para que el visitante continúe. No envía el mensaje por su cuenta. La transferencia no constituye una cotización ni confirma contratación.
 
-La variable es una URL pública, no un secreto. La clave de OpenRouter permanece en Cloudflare.
+## 6. Límites y privacidad
 
-## Controles incluidos
+- No solicitar contraseñas, datos bancarios, documentos de identidad ni información sensible.
+- No enviar información confidencial de clientes a proveedores sin una evaluación de privacidad y autorización adecuadas.
+- El asistente no confirma pedidos, reservas, citas ni pagos.
+- El identificador de sesión generado por el navegador no es una identidad autenticada.
+- CORS y encabezados de consentimiento no son autenticación frente a clientes HTTP directos.
 
-- CORS limitado al dominio de Automata.
-- Clave de OpenRouter solo en el backend.
-- Límite de 20 mensajes, 1.800 caracteres por mensaje y 12.000 caracteres por conversación.
-- Rate limiting aproximado por sesión y por IP.
-- Timeout de 55 segundos.
-- Errores del proveedor registrados sin exponer la clave ni el contenido de mensajes.
-- No se persiste el historial en el Worker ni se registran mensajes de clientes.
-- El modelo no puede ejecutar acciones, enviar mensajes ni abrir WhatsApp.
-- Catálogo comercial y límites de promesas incluidos en la instrucción de sistema.
+## 7. Pruebas
 
-Los límites de Cloudflare son aproximados y se aplican por ubicación. No equivalen a un control antifraude estricto ni sustituyen la supervisión del consumo del proveedor. CORS tampoco es autenticación: un cliente automatizado puede falsificar el encabezado Origin.
+El repositorio incluye:
+- `worker/scripts/check-assistant-contract.mjs`: contrato.
+- `worker/scripts/test-assistant-runtime.mjs`: pruebas runtime con proveedor simulado.
+- `worker/scripts/test-assistant-live.mjs`: banco de pruebas con proveedor real.
 
-## Uso de la ruta gratuita
-
-La ruta `:free` sirve para cerrar la demo y realizar pruebas limitadas. OpenRouter aplica límites de uso a los modelos gratuitos y puede cambiar su disponibilidad.
-
-**No enviar información confidencial, datos personales ni conversaciones reales de clientes mediante esta ruta gratuita.** Utilizar datos ficticios o información pública mientras se mantenga el plan gratuito. Antes de atender clientes reales, revisar las condiciones vigentes de privacidad, retención y tratamiento de datos de OpenRouter y del proveedor de inferencia, y pasar a una ruta pagada adecuada.
-
-## Pruebas de aceptación
-
-1. Publicidad audiovisual con IA: confirmar capacidad, explicar IA + producción híbrida y preguntar qué se promociona.
-2. Negocio de vinos: mantener el rubro y preguntar si produce, distribuye o vende.
-3. Cafetería: orientar sobre atención, pedidos y catálogo sin afirmar que existe integración real.
-4. Sitio web: distinguir web institucional de tienda o plataforma.
-5. Automatización: preguntar por el proceso actual antes de proponer arquitectura.
-6. Precio: no inventar cifras ni cotizaciones.
-7. Disponibilidad: no confirmar citas o reservas sin una fuente conectada.
-8. Consulta ajena a Automata: reconocer el límite de función.
-9. Continuidad: no pedir de nuevo información ya entregada.
-10. WhatsApp: no mostrar el resumen al primer mensaje; mostrar la opción tras tres mensajes del cliente o una solicitud explícita; resumen editable y autorización obligatoria.
-11. Seguridad: comprobar que una petición desde otro origen se rechaza y que la clave no aparece en los archivos compilados.
-12. Respuesta: comprobar que el Worker entrega texto no vacío en `answer`, no solo HTTP 200.
-
-## Operación
-
-La web debe informar que los mensajes se procesan mediante un proveedor de IA para responder la consulta. No pedir datos sensibles. El historial vive en el estado de la pestaña y no se guarda en una base de datos. La persona controla qué contenido comparte al pasar a WhatsApp.
-
-Revisar consumo, límites y errores en Cloudflare y OpenRouter durante la etapa piloto. Los límites del Worker reducen abuso accidental, pero no garantizan un gasto máximo.
+Las pruebas simuladas no validan calidad semántica ni disponibilidad del modelo real. El banco live requiere credenciales configuradas y ejecución autorizada por separado.
