@@ -7,6 +7,7 @@ AUTOMATA es un estudio de tecnología y soluciones digitales con base en Tarija,
 No incorporamos tecnología por moda. Primero entendemos qué necesita resolver cada cliente; después evaluamos qué solución tiene sentido, qué condiciones requiere y si realmente vale la pena implementarla.
 
 🌐 **Sitio web:** https://automata-bo.github.io/
+📚 **Documentación del proyecto:** [docs/README.md](docs/README.md)
 
 ---
 
