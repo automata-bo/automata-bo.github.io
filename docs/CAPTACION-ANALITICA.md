@@ -1,66 +1,58 @@
-# Captación y analítica de Automata
+# Captación y analítica de AUTOMATA
 
-## Componentes
+**Estado:** descripción del código de `main` al 4 de diciembre de 2026.  
+**Sitio:** GitHub Pages, `https://automata-bo.github.io`.  
+**API:** Cloudflare Worker `automata-chat`.  
+**Persistencia:** Cloudflare D1 `automata-audience`, binding `DB`.
 
-- Sitio: GitHub Pages, `https://automata-bo.github.io`.
-- API: Worker `automata-chat`, `https://automata-chat.dgckg-trd1.workers.dev`.
-- Persistencia: D1 `automata-audience`, binding `DB`.
+## 1. Analítica opcional
 
-## Analítica opcional
+La interfaz usa la cookie `automata_analytics_consent` para recordar la elección:
+- `accepted`: permite enviar eventos.
+- `rejected`: no envía eventos.
 
-La cookie `automata_analytics_consent` recuerda si el visitante aceptó o rechazó analítica. Si acepta, el navegador envía eventos permitidos a `POST /api/events`:
-
+El frontend registra:
 - `page_view`
 - `chat_open`
 - `chat_message`
 - `whatsapp_click`
 
-Se guarda un identificador aleatorio temporal de sesión, el evento, una categoría general y la ruta. No se guardan textos de conversación, nombres, correos, teléfonos ni direcciones IP en `analytics_events`. Sin consentimiento analítico no se envían eventos.
+Cuando existe consentimiento, `analytics.ts` envía a `POST /api/events` el identificador temporal de sesión, evento, categoría opcional y ruta. Incluye el encabezado `X-Analytics-Consent: yes`.
 
-## Suscripciones
+La documentación del esquema indica que `analytics_events` no almacena texto de conversaciones, nombres, correos, teléfonos ni direcciones IP. La finalidad es medir actividad general, no registrar el contenido del chat.
 
-El formulario permite elegir WhatsApp o correo y requiere una casilla de consentimiento explícita, desmarcada por defecto. `POST /api/subscribe` valida el canal y el dato, y guarda:
+### Límite importante
 
-- Canal y contacto.
-- Texto y versión del consentimiento.
-- Fecha de registro.
-- Estado (`active` o `unsubscribed`).
-- Token opaco de baja para futuras campañas.
+La decisión se controla en la interfaz. El identificador de sesión se genera en el navegador y el encabezado de consentimiento también lo envía el cliente. No son una prueba criptográfica de identidad ni de consentimiento frente a una solicitud HTTP directa. Esta limitación debe tenerse presente al interpretar la analítica.
 
-El formulario informa que se puede solicitar la baja escribiendo al WhatsApp de Automata: +591 76192899. La ruta `POST /api/unsubscribe` admite el token opaco cuando se incorpore a los mensajes de campaña.
+## 2. Suscripciones
 
-**Importante:** la web registra suscripciones, pero todavía no envía campañas automáticas ni correos. Los envíos deben incorporarse después con el proveedor y el proceso de bajas correspondiente. No interpretar el consentimiento de transferencia a WhatsApp del chat como consentimiento de marketing.
+El formulario permite registrar un contacto por correo o WhatsApp y requiere una casilla de consentimiento explícita, desmarcada por defecto.
 
-## Consultas en Cloudflare D1 Console
+El Worker recibe las solicitudes en `POST /api/subscribe` y registra el canal, contacto, texto/versión del consentimiento, fecha y estado. La ruta `POST /api/unsubscribe` permite procesar la baja mediante un token opaco.
 
-Suscriptores activos:
+**Límite actual:** el repositorio no implementa campañas automáticas de correo o WhatsApp. Registrar una suscripción no significa que se haya enviado una campaña.
 
-```sql
-SELECT channel, contact, status, consent_text, consent_version, created_at
-FROM subscribers
-WHERE status = 'active'
-ORDER BY created_at DESC;
-```
+El endpoint valida la información que recibe, pero el consentimiento declarado por el navegador no demuestra por sí solo la titularidad del contacto. El doble opt-in y la verificación de titularidad no deben darse por implementados sin una comprobación específica.
 
-Resumen de actividad:
+## 3. Transferencia a WhatsApp desde el asistente
 
-```sql
-SELECT event_name, category, COUNT(*) AS total
-FROM analytics_events
-GROUP BY event_name, category
-ORDER BY total DESC;
-```
+La transferencia del resumen del chat es independiente de la suscripción de marketing. El visitante revisa y edita el resumen y debe autorizar expresamente compartirlo antes de abrir WhatsApp.
 
-Sesiones anónimas registradas:
+No reutilizar el consentimiento de transferencia como consentimiento de marketing.
 
-```sql
-SELECT COUNT(DISTINCT session_id) AS sessions
-FROM analytics_events;
-```
+## 4. Consultas en D1
 
-## Límites actuales
+La base D1 se llama `automata-audience` y utiliza el binding `DB`. El esquema versionado está en `worker/migrations/0001_create_audience.sql`.
 
-- La sesión analítica dura solo la vida de la pestaña; no identifica a una persona ni la sigue entre dispositivos.
-- Los eventos anteriores al despliegue no se pueden recuperar retroactivamente.
-- No hay panel administrativo público. Los registros se consultan desde Cloudflare D1 Console.
-- No se debe importar conversaciones antiguas ni datos personales sin una base legítima y el consentimiento correspondiente.
+Para consultar o modificar datos de producción se requiere autorización y acceso directo al entorno Cloudflare. Esta documentación no implica acceso a la base ni verificación de sus registros actuales.
+
+## 5. Límites operativos y seguridad
+
+- El Worker aplica límites por IP y sesión según `worker/wrangler.jsonc`.
+- El límite por sesión utiliza un identificador enviado por el cliente; no equivale a una identidad confiable.
+- El workflow `worker-check.yml` ejecuta `npm audit` de forma informativa/no bloqueante.
+- No hay `worker/package-lock.json` en el árbol de `main` revisado.
+- El informe de seguridad del PR #34 está basado en un commit anterior y no fue fusionado. Sus hallazgos requieren revalidación contra el código vigente.
+
+No habilitar campañas automáticas ni ampliar el tratamiento de datos sin revisar consentimiento, verificación de contactos, bajas, retención y requisitos legales aplicables.

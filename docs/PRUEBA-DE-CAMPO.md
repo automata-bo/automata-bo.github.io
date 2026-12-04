@@ -1,8 +1,9 @@
 # Protocolo de prueba de campo del asesor comercial
 
-**Estado:** preparado para revisión; todavía no autoriza despliegue ni contacto con participantes.  
-**Versión objetivo:** AUTOMATA Web V2, rama `feature/automata-web-v2-architecture`.  
+**Estado:** protocolo preparado; todavía no autoriza despliegue ni contacto con participantes.  
+**Versión objetivo:** asistente comercial de AUTOMATA V2 en la rama `main` (corte documental 4 dic 2026).  
 **Tamaño inicial:** 5 a 10 negocios o proyectos.  
+**Autorización:** pendiente; no iniciar sesiones ni recopilar datos hasta aprobación explícita.  
 **Propósito:** validar comprensión, orientación y utilidad del asesor antes de ofrecerlo como parte de una experiencia comercial real.
 
 ## 1. Qué queremos comprobar

@@ -7,6 +7,7 @@ AUTOMATA es un estudio de tecnología y soluciones digitales con base en Tarija,
 No incorporamos tecnología por moda. Primero entendemos qué necesita resolver cada cliente; después evaluamos qué solución tiene sentido, qué condiciones requiere y si realmente vale la pena implementarla.
 
 🌐 **Sitio web:** https://automata-bo.github.io/
+📚 **Documentación del proyecto:** [docs/README.md](docs/README.md)
 
 ---
 
@@ -94,15 +95,9 @@ No prometemos ventas, crecimiento ni ahorros cuantificados sin evidencia. Tampoc
 
 ## Prueba las demostraciones
 
-El sitio incluye tres experiencias interactivas para mostrar cómo podrían funcionar ciertos flujos:
+El sitio reúne demostraciones y prototipos vinculados a las divisiones Digital, Experiences y Studio. Entre ellos hay recorridos ilustrativos de atención y flujos de negocio, una invitación digital de muestra y una experiencia de storytelling.
 
-- **Restaurante:** explorar un menú, añadir productos, calcular un total y registrar un pedido de ejemplo.
-- **Consultorio:** seleccionar un servicio y registrar una solicitud de cita.
-- **Peluquería:** elegir un servicio y registrar una solicitud de reserva.
-
-Las experiencias para celebraciones son una línea de producción personalizada; no forman parte de estas tres demos comerciales.
-
-> **Importante:** estas experiencias son demostraciones simuladas. No envían pedidos a restaurantes, no consultan agendas reales y no confirman citas ni reservas. Sirven para explorar la experiencia y conversar sobre una posible adaptación al negocio.
+> **Importante:** una demostración no equivale a una instalación real. La invitación de `/experiences/demo/` mantiene sus respuestas en el navegador y no las persiste en un servidor. Los escenarios de negocio no consultan agendas ni sistemas de clientes ni confirman pedidos, citas o reservas. El alcance de cada demostración debe explicarse antes de ofrecer una adaptación.
 
 ---
 
@@ -197,7 +192,7 @@ El Worker requiere sus bindings y variables de entorno para habilitar las funcio
 
 ## Estructura actual de `main`
 
-La rama `main` es la fuente de verdad y contiene la aplicación V2 activa. La antigua entrada V1 y su ruta de demostración general fueron retiradas. Las páginas públicas comparten el mismo montaje React y la misma navegación; las demos específicas de Experiences y Studio son prototipos independientes.
+La rama `main` contiene la aplicación V2 activa. El flujo principal entra por `entry-bootstrap.ts`, importa `v2-entry.tsx` y monta `v2-main.tsx`. `App.tsx` permanece en el repositorio, pero no es el punto de entrada de la aplicación V2. Las demos de Experiences y Studio tienen entradas propias. La ruta `/studio/lab/` monta `DigitalStorytellingDemo` (experiencia narrativa “Memorias de la Tierra”); el nombre de la ruta no debe interpretarse como un generador IA.
 
 ```text
 .
@@ -205,6 +200,9 @@ La rama `main` es la fuente de verdad y contiene la aplicación V2 activa. La an
 ├── entry-bootstrap.ts          # Carga de la aplicación V2
 ├── v2-entry.tsx                # Montaje React compartido
 ├── v2-main.tsx                 # Navegación y composición de páginas
+├── ImmersiveHome.tsx           # Home editorial e inmersiva
+├── ImmersiveSections.tsx       # Páginas de las divisiones, proyectos y contacto
+├── projectsData.ts             # Datos del showroom
 ├── ImmersiveHome.tsx           # Página principal
 ├── ImmersiveSections.tsx       # Secciones Digital, Experiences, Studio, Proyectos y Contacto
 ├── ChatWidget.tsx              # Asistente y transferencia a atención humana
@@ -213,7 +211,7 @@ La rama `main` es la fuente de verdad y contiene la aplicación V2 activa. La an
 ├── analytics.ts / api.ts       # Analítica y comunicación con el Worker
 ├── digital/                    # Entrada de AUTOMATA Digital
 ├── experiences/                # Entrada y demo de invitación
-├── studio/                     # Entrada y Creative Lab
+├── studio/                     # Entrada Studio y ruta de demo narrativa
 ├── proyectos/                  # Entrada de proyectos
 ├── contacto/                   # Entrada de contacto
 ├── intro/                      # Recursos de la introducción de carga
